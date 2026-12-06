@@ -1,4 +1,4 @@
-const CACHE_NAME = "anestesia-prontuario-v6";
+const CACHE_NAME = "anestesia-prontuario-v7";
 const ASSETS = [
   "./",
   "./index.html",

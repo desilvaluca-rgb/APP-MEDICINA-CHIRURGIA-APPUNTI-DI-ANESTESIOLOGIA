@@ -176,8 +176,6 @@
   }
 
   function lockApp() {
-    sessionStorage.removeItem(AUTH_SESSION_KEY);
-    localStorage.removeItem(AUTH_SESSION_KEY);
     appShell.hidden = true;
     authGate.hidden = false;
     authPassword.value = "";
@@ -185,12 +183,11 @@
     authPassword.focus();
   }
 
-  if (
-    sessionStorage.getItem(AUTH_SESSION_KEY) === "1" ||
-    localStorage.getItem(AUTH_SESSION_KEY) === "1"
-  ) {
-    unlockApp();
-  }
+  // Pulisce eventuali vecchie sessioni salvate: richiede SEMPRE la password a ogni apertura
+  sessionStorage.removeItem("anestesia_rx_unlocked_v1");
+  sessionStorage.removeItem(AUTH_SESSION_KEY);
+  localStorage.removeItem("anestesia_rx_unlocked_v1");
+  localStorage.removeItem(AUTH_SESSION_KEY);
 
   authForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -198,8 +195,6 @@
     const hash = await sha256Hex(pwd);
     if (hash === DEFAULT_PASS_HASH) {
       authError.hidden = true;
-      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-      if (authRemember.checked) localStorage.setItem(AUTH_SESSION_KEY, "1");
       unlockApp();
     } else {
       authError.hidden = false;
