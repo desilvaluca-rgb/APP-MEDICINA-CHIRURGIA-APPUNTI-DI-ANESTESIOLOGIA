@@ -1,12 +1,12 @@
-const CACHE_NAME = "anestesia-prontuario-v7";
+const CACHE_NAME = "anestesia-prontuario-v8";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
-  "./data/pubmed_refs.js",
-  "./data/drugs_part1.js",
-  "./data/drugs_part2.js",
+  "./styles.css?v=8",
+  "./app.js?v=8",
+  "./data/pubmed_refs.js?v=8",
+  "./data/drugs_part1.js?v=8",
+  "./data/drugs_part2.js?v=8",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
