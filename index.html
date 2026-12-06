@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b1324">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <!-- SCHERMATA DI ACCESSO CON PASSWORD (SHA-256) -->
@@ -20,7 +20,10 @@
 
       <form id="authForm" class="auth-form" autocomplete="off">
         <label for="authPassword">Password di accesso</label>
-        <input id="authPassword" type="password" placeholder="Inserisci la password..." required autofocus>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="authPassword" type="password" placeholder="Inserisci la password..." required autofocus style="flex:1;">
+          <button id="btnTogglePwd" type="button" class="btn-ghost" title="Mostra/nascondi password" style="padding:10px 12px;">👁</button>
+        </div>
         <label class="auth-remember">
           <input id="authRemember" type="checkbox" checked>
           Mantieni sbloccato in questa sessione
@@ -289,9 +292,9 @@
     </div>
   </div>
 
-  <script src="data/pubmed_refs.js"></script>
-  <script src="data/drugs_part1.js"></script>
-  <script src="data/drugs_part2.js"></script>
-  <script src="app.js"></script>
+  <script src="data/pubmed_refs.js?v=2"></script>
+  <script src="data/drugs_part1.js?v=2"></script>
+  <script src="data/drugs_part2.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -209,6 +209,13 @@
 
   document.getElementById("btnLockApp").addEventListener("click", lockApp);
 
+  const btnTogglePwd = document.getElementById("btnTogglePwd");
+  if (btnTogglePwd) {
+    btnTogglePwd.addEventListener("click", () => {
+      authPassword.type = authPassword.type === "password" ? "text" : "password";
+    });
+  }
+
   // Tema chiaro/scuro
   if (localStorage.getItem(THEME_KEY) === "light") {
     document.body.classList.add("light-theme");
