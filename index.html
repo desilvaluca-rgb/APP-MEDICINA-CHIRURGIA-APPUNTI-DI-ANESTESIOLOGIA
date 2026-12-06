@@ -10,17 +10,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Anestesia">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="manifest" href="app-manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="ecg-192.png">
+  <link rel="apple-touch-icon" href="ecg-192.png">
+  <link rel="icon" type="image/svg+xml" href="ecg-icon.svg">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>try{localStorage.removeItem("anestesia_rx_unlocked_v1");localStorage.removeItem("anestesia_rx_unlocked_v2");sessionStorage.removeItem("anestesia_rx_unlocked_v1");sessionStorage.removeItem("anestesia_rx_unlocked_v2");}catch(e){}</script>
 </head>
 <body>
   <!-- SCHERMATA DI ACCESSO CON PASSWORD (SHA-256) -->
   <div id="authGate" class="auth-gate">
     <div class="auth-card">
+      <img src="ecg-icon.svg" alt="Anestesia ECG" style="width:60px;height:60px;border-radius:14px;margin-bottom:10px;">
       <div class="auth-badge">ACCESSO RISERVATO</div>
       <h1>Anestesia &amp; Rianimazione</h1>
       <p class="auth-subtitle">Appunti di Anestesiologia — Dr. Luca de Silva<br>Prontuario Farmaci d'Emergenza, Calcolatori γ/kg/min &amp; BSA</p>
@@ -45,14 +46,13 @@
   <div id="appShell" class="app-shell" hidden>
     <header class="topbar">
       <div class="topbar-brand">
-        <img src="icon.svg" alt="ECG" class="brand-icon" style="padding:0;border:none;background:transparent;">
+        <img src="ecg-icon.svg" alt="ECG" class="brand-icon" style="padding:0;border:none;background:transparent;">
         <div>
           <h1>Prontuario Anestesia &amp; Rianimazione</h1>
           <span class="brand-sub">87 Farmaci di Emergenza • Calcolatore γ/kg/min ↔ mL/h • Bibliografia PubMed</span>
         </div>
       </div>
       <div class="topbar-actions">
-        <button id="btnInstallPwa" class="btn-primary" type="button" hidden>📲 Installa App</button>
         <button id="btnOpenUniversalCalc" class="btn-accent" type="button">⚡ Calcolatore Universale γ/kg/min</button>
         <button id="btnToggleTheme" class="btn-ghost" type="button" title="Passa tra schermo chiaro e schermo scuro">☀ Schermo Chiaro</button>
         <button id="btnLockApp" class="btn-ghost" type="button" title="Blocca con password">🔒 Blocca</button>
@@ -299,9 +299,9 @@
     </div>
   </div>
 
-  <script src="data/pubmed_refs.js?v=8"></script>
-  <script src="data/drugs_part1.js?v=8"></script>
-  <script src="data/drugs_part2.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data/pubmed_refs.js?v=9"></script>
+  <script src="data/drugs_part1.js?v=9"></script>
+  <script src="data/drugs_part2.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

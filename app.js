@@ -648,33 +648,11 @@
   });
 
   // ============================================================================
-  // 7. PWA ANDROID / INSTALLAZIONE COME APP + SERVICE WORKER OFFLINE
+  // 7. SERVICE WORKER PWA (identico ad AGENDA-LUCA: non blocca il prompt nativo!)
   // ============================================================================
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./service-worker.js").catch(() => {});
     });
   }
-
-  let deferredInstallPrompt = null;
-  const btnInstallPwa = document.getElementById("btnInstallPwa");
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (btnInstallPwa) btnInstallPwa.hidden = false;
-  });
-
-  if (btnInstallPwa) {
-    btnInstallPwa.addEventListener("click", async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      btnInstallPwa.hidden = true;
-    });
-  }
-
-  window.addEventListener("appinstalled", () => {
-    if (btnInstallPwa) btnInstallPwa.hidden = true;
-  });
 })();
