@@ -5,23 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Anestesia &amp; Rianimazione — Prontuario Farmaci &amp; Calcolatori</title>
   <meta name="description" content="Prontuario clinico di emergenza, anestesia e rianimazione con calcolatori attivi γ/kg/min ↔ mL/h, BSA e bibliografia PubMed.">
-  <meta name="theme-color" content="#0b2545">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Anestesia">
-  <link rel="manifest" href="app-manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="ecg-192.png">
-  <link rel="apple-touch-icon" href="ecg-192.png">
-  <link rel="icon" type="image/svg+xml" href="ecg-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Anestesia" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/ecg-192.png" />
+  <link rel="apple-touch-icon" href="icons/ecg-192.png" />
+  <link rel="stylesheet" href="styles.css?v=10">
   <script>try{localStorage.removeItem("anestesia_rx_unlocked_v1");localStorage.removeItem("anestesia_rx_unlocked_v2");sessionStorage.removeItem("anestesia_rx_unlocked_v1");sessionStorage.removeItem("anestesia_rx_unlocked_v2");}catch(e){}</script>
 </head>
 <body>
   <!-- SCHERMATA DI ACCESSO CON PASSWORD (SHA-256) -->
   <div id="authGate" class="auth-gate">
     <div class="auth-card">
-      <img src="ecg-icon.svg" alt="Anestesia ECG" style="width:60px;height:60px;border-radius:14px;margin-bottom:10px;">
+      <img src="icons/ecg-192.png" alt="Anestesia ECG" style="width:60px;height:60px;border-radius:14px;margin-bottom:10px;">
       <div class="auth-badge">ACCESSO RISERVATO</div>
       <h1>Anestesia &amp; Rianimazione</h1>
       <p class="auth-subtitle">Appunti di Anestesiologia — Dr. Luca de Silva<br>Prontuario Farmaci d'Emergenza, Calcolatori γ/kg/min &amp; BSA</p>
@@ -36,7 +35,8 @@
         <p id="authError" class="auth-error" hidden>Password non corretta. Riprova.</p>
       </form>
       <p class="auth-footnote">Uso personale clinico-didattico • Verificare sempre RCP e linee guida vigenti.</p>
-      <div style="margin-top:14px;">
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button id="btn-install-pwa-auth" class="btn-primary" type="button" hidden>📲 Installa App</button>
         <button id="btnToggleThemeAuth" class="btn-ghost" type="button">☀ Schermo Chiaro</button>
       </div>
     </div>
@@ -46,13 +46,14 @@
   <div id="appShell" class="app-shell" hidden>
     <header class="topbar">
       <div class="topbar-brand">
-        <img src="ecg-icon.svg" alt="ECG" class="brand-icon" style="padding:0;border:none;background:transparent;">
+        <img src="icons/ecg-192.png" alt="ECG" class="brand-icon" style="padding:0;border:none;background:transparent;">
         <div>
           <h1>Prontuario Anestesia &amp; Rianimazione</h1>
           <span class="brand-sub">87 Farmaci di Emergenza • Calcolatore γ/kg/min ↔ mL/h • Bibliografia PubMed</span>
         </div>
       </div>
       <div class="topbar-actions">
+        <button id="btn-install-pwa" class="btn-primary" type="button" hidden>📲 Installa App</button>
         <button id="btnOpenUniversalCalc" class="btn-accent" type="button">⚡ Calcolatore Universale γ/kg/min</button>
         <button id="btnToggleTheme" class="btn-ghost" type="button" title="Passa tra schermo chiaro e schermo scuro">☀ Schermo Chiaro</button>
         <button id="btnLockApp" class="btn-ghost" type="button" title="Blocca con password">🔒 Blocca</button>
@@ -299,9 +300,9 @@
     </div>
   </div>
 
-  <script src="data/pubmed_refs.js?v=9"></script>
-  <script src="data/drugs_part1.js?v=9"></script>
-  <script src="data/drugs_part2.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="data/pubmed_refs.js?v=10"></script>
+  <script src="data/drugs_part1.js?v=10"></script>
+  <script src="data/drugs_part2.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

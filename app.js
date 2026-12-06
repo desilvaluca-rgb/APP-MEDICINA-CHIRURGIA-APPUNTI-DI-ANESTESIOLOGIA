@@ -648,11 +648,47 @@
   });
 
   // ============================================================================
-  // 7. SERVICE WORKER PWA (identico ad AGENDA-LUCA: non blocca il prompt nativo!)
+  // 7. PWA (identico a ModelColor: registrazione immediata ./sw.js + pulsanti Installa)
   // ============================================================================
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  function initPwa() {
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => {
+          if (r.active && r.active.scriptURL && r.active.scriptURL.endsWith("service-worker.js")) {
+            r.unregister();
+          }
+        });
+      }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    const installBtns = [
+      document.getElementById("btn-install-pwa"),
+      document.getElementById("btn-install-pwa-auth")
+    ].filter(Boolean);
+
+    let deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtns.forEach((b) => (b.hidden = false));
+    });
+
+    installBtns.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtns.forEach((b) => (b.hidden = true));
+      });
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBtns.forEach((b) => (b.hidden = true));
     });
   }
+
+  initPwa();
 })();

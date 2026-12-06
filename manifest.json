@@ -1,29 +1,25 @@
 {
   "name": "Anestesia & Rianimazione — Prontuario",
   "short_name": "Anestesia",
-  "description": "Prontuario farmaci d'emergenza, anestesia e rianimazione con calcolatori γ/kg/min ↔ mL/h, BSA e PubMed.",
+  "description": "Prontuario 87 farmaci emergenza, anestesia e rianimazione con calcolatori γ/kg/min ↔ mL/h, BSA e PubMed.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0b1324",
   "theme_color": "#0b2545",
   "lang": "it",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icons/ecg-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icons/ecg-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
