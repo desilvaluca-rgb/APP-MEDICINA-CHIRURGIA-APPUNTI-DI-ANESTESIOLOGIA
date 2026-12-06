@@ -1,15 +1,38 @@
 {
-  "name": "Prontuario Anestesia & Rianimazione — Dr. Luca de Silva",
-  "short_name": "Anestesia Rx",
+  "id": "./",
+  "name": "Anestesia & Rianimazione — Prontuario",
+  "short_name": "Anestesia",
+  "description": "Prontuario farmaci d'emergenza, anestesia e rianimazione con calcolatori γ/kg/min ↔ mL/h, BSA e PubMed.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b1324",
-  "theme_color": "#0b1324",
+  "theme_color": "#0b2545",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

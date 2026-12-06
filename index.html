@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anestesia &amp; Rianimazione — Prontuario Farmaci &amp; Calcolatori</title>
   <meta name="description" content="Prontuario clinico di emergenza, anestesia e rianimazione con calcolatori attivi γ/kg/min ↔ mL/h, BSA e bibliografia PubMed.">
-  <meta name="theme-color" content="#0b1324">
-  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="manifest" href="manifest.json?v=5">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <!-- SCHERMATA DI ACCESSO CON PASSWORD (SHA-256) -->
@@ -42,13 +44,14 @@
   <div id="appShell" class="app-shell" hidden>
     <header class="topbar">
       <div class="topbar-brand">
-        <div class="brand-icon">Rx</div>
+        <img src="icon.svg" alt="ECG" class="brand-icon" style="padding:0;border:none;background:transparent;">
         <div>
           <h1>Prontuario Anestesia &amp; Rianimazione</h1>
           <span class="brand-sub">87 Farmaci di Emergenza • Calcolatore γ/kg/min ↔ mL/h • Bibliografia PubMed</span>
         </div>
       </div>
       <div class="topbar-actions">
+        <button id="btnInstallPwa" class="btn-primary" type="button" hidden>📲 Installa App</button>
         <button id="btnOpenUniversalCalc" class="btn-accent" type="button">⚡ Calcolatore Universale γ/kg/min</button>
         <button id="btnToggleTheme" class="btn-ghost" type="button" title="Passa tra schermo chiaro e schermo scuro">☀ Schermo Chiaro</button>
         <button id="btnLockApp" class="btn-ghost" type="button" title="Blocca con password">🔒 Blocca</button>
@@ -295,9 +298,9 @@
     </div>
   </div>
 
-  <script src="data/pubmed_refs.js?v=4"></script>
-  <script src="data/drugs_part1.js?v=4"></script>
-  <script src="data/drugs_part2.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="data/pubmed_refs.js?v=5"></script>
+  <script src="data/drugs_part1.js?v=5"></script>
+  <script src="data/drugs_part2.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

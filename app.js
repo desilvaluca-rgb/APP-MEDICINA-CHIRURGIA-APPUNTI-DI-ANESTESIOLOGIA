@@ -651,4 +651,35 @@
       universalCalcModal.hidden = true;
     }
   });
+
+  // ============================================================================
+  // 7. PWA ANDROID / INSTALLAZIONE COME APP + SERVICE WORKER OFFLINE
+  // ============================================================================
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  let deferredInstallPrompt = null;
+  const btnInstallPwa = document.getElementById("btnInstallPwa");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnInstallPwa) btnInstallPwa.hidden = false;
+  });
+
+  if (btnInstallPwa) {
+    btnInstallPwa.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      btnInstallPwa.hidden = true;
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    if (btnInstallPwa) btnInstallPwa.hidden = true;
+  });
 })();
