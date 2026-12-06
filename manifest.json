@@ -1,0 +1,15 @@
+{
+  "name": "Prontuario Anestesia & Rianimazione — Dr. Luca de Silva",
+  "short_name": "Anestesia Rx",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1324",
+  "theme_color": "#0b1324",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

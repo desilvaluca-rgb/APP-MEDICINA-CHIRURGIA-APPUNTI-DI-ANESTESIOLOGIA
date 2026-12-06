@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anestesia &amp; Rianimazione — Prontuario Farmaci &amp; Calcolatori</title>
+  <meta name="description" content="Prontuario clinico di emergenza, anestesia e rianimazione con calcolatori attivi γ/kg/min ↔ mL/h, BSA e bibliografia PubMed.">
+  <meta name="theme-color" content="#0b1324">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SCHERMATA DI ACCESSO CON PASSWORD (SHA-256) -->
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-badge">ACCESSO RISERVATO</div>
+      <h1>Anestesia &amp; Rianimazione</h1>
+      <p class="auth-subtitle">Appunti di Anestesiologia — Dr. Luca de Silva<br>Prontuario Farmaci d'Emergenza, Calcolatori γ/kg/min &amp; BSA</p>
+
+      <form id="authForm" class="auth-form" autocomplete="off">
+        <label for="authPassword">Password di accesso</label>
+        <input id="authPassword" type="password" placeholder="Inserisci la password..." required autofocus>
+        <label class="auth-remember">
+          <input id="authRemember" type="checkbox" checked>
+          Mantieni sbloccato in questa sessione
+        </label>
+        <button type="submit" class="btn-primary">Sblocca Prontuario</button>
+        <p id="authError" class="auth-error" hidden>Password non corretta. Riprova.</p>
+      </form>
+      <p class="auth-footnote">Uso personale clinico-didattico • Verificare sempre RCP e linee guida vigenti.</p>
+    </div>
+  </div>
+
+  <!-- APPLICAZIONE PRINCIPALE -->
+  <div id="appShell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">Rx</div>
+        <div>
+          <h1>Prontuario Anestesia &amp; Rianimazione</h1>
+          <span class="brand-sub">80 Farmaci di Emergenza • Calcolatore γ/kg/min ↔ mL/h • Bibliografia PubMed</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnOpenUniversalCalc" class="btn-accent" type="button">⚡ Calcolatore Universale γ/kg/min</button>
+        <button id="btnToggleTheme" class="btn-ghost" type="button" title="Cambia tema chiaro/scuro">☀ / ☾</button>
+        <button id="btnLockApp" class="btn-ghost" type="button" title="Blocca con password">🔒 Blocca</button>
+      </div>
+    </header>
+
+    <!-- BARRA PAZIENTE ANTROPOMETRICA PERSISTENTE (PESO, ALTEZZA, BSA, BMI, IBW) -->
+    <section class="patient-bar" aria-label="Dati antropometrici paziente">
+      <div class="patient-inputs">
+        <div class="p-field">
+          <label for="ptWeight">Peso (kg)</label>
+          <input id="ptWeight" type="number" min="2" max="250" step="0.5" value="70">
+        </div>
+        <div class="p-field">
+          <label for="ptHeight">Altezza (cm)</label>
+          <input id="ptHeight" type="number" min="40" max="230" step="1" value="175">
+        </div>
+        <div class="p-field">
+          <label for="ptSex">Sesso</label>
+          <select id="ptSex">
+            <option value="M">Maschio</option>
+            <option value="F">Femmina</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="patient-metrics">
+        <div class="metric-pill">
+          <span class="m-label">BSA (Mosteller)</span>
+          <strong id="outBsaMosteller">1.84 m²</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">BSA (DuBois)</span>
+          <strong id="outBsaDuBois">1.85 m²</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">BMI</span>
+          <strong id="outBmi">22.9 kg/m²</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">Peso Ideale (IBW)</span>
+          <strong id="outIbw">70.5 kg</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">Peso Corretto (AdjBW)</span>
+          <strong id="outAdjbw">70.3 kg</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- RICERCA E FILTRI CLINICI RAPIDI -->
+    <section class="controls-bar">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Cerca farmaco, classe o patologia (es. Adrenalina, arresto, anafilassi, torsione, RSI, ipertermia)..." autocomplete="off">
+        <span id="drugCountBadge" class="count-badge">80 farmaci</span>
+      </div>
+      <div id="filterChips" class="filter-chips" role="tablist">
+        <button class="chip active" data-filter="ALL">Tutti</button>
+        <button class="chip chip-bp-down" data-filter="BP--">BP-- Antipertensivi</button>
+        <button class="chip chip-bp-up" data-filter="BP++">BP++ Vasopressori</button>
+        <button class="chip chip-ino" data-filter="Ino++">Ino++ Inotropi</button>
+        <button class="chip chip-arrh" data-filter="Arrh">Arrh Antiaritmici</button>
+        <button class="chip" data-filter="Anestesia">Anestesia &amp; Sedazione</button>
+        <button class="chip" data-filter="Analgesia">Analgesia &amp; Oppioidi</button>
+        <button class="chip" data-filter="Miorilassanti">Miorilassanti &amp; Antidoti</button>
+        <button class="chip" data-filter="Coagulazione">Coagulazione</button>
+        <button class="chip" data-filter="Emergenza">Emergenza / ACLS</button>
+        <button class="chip chip-inf" data-filter="INFUSION">⚡ Infusione γ/kg/min</button>
+      </div>
+    </section>
+
+    <!-- GRIGLIA FARMACI -->
+    <main class="main-content">
+      <div id="drugGrid" class="drug-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>Nessun farmaco trovato per la ricerca inserita.</p>
+    </main>
+
+    <footer class="app-footer">
+      <p><strong>Disclaimer clinico:</strong> Prontuario di supporto e consultazione rapida per anestesia e rianimazione. Verificare sempre dosaggi, diluizioni, compatibilità di linea e RCP/linee guida aggiornate prima della somministrazione.</p>
+      <p class="footer-pubmed">Bibliografia scientifica recuperata tramite <strong>PubMed / NCBI</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/disclaimer/" target="_blank" rel="noopener">Disclaimer NCBI</a> • <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/" target="_blank" rel="noopener">Policy NCBI</a>).</p>
+    </footer>
+  </div>
+
+  <!-- MODALE SCHEDA FARMACO COMPLETA + CALCOLATORE ATTIVO -->
+  <div id="drugModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalDrugName">
+      <div class="modal-header">
+        <div>
+          <div id="modalTags" class="card-tags"></div>
+          <h2 id="modalDrugName"></h2>
+          <p id="modalDrugClass" class="modal-class"></p>
+        </div>
+        <button id="btnCloseModal" class="btn-close" type="button" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="detail-box">
+          <h3>Descrizione &amp; Meccanismo d'azione</h3>
+          <p id="modalSummary"></p>
+        </section>
+
+        <div class="detail-two-col">
+          <section class="detail-box">
+            <h3>Indicazioni principali</h3>
+            <ul id="modalIndMain"></ul>
+          </section>
+          <section class="detail-box">
+            <h3>Indicazioni secondarie</h3>
+            <ul id="modalIndSec"></ul>
+          </section>
+        </div>
+
+        <section class="detail-box">
+          <h3>Dosi per patologia &amp; Modalità di somministrazione</h3>
+          <div id="modalDosingList" class="dosing-list"></div>
+        </section>
+
+        <!-- CALCOLATORE ATTIVO SPECIFICO PER FARMACI IN INFUSIONE CONTINUA -->
+        <section id="modalInfusionSection" class="detail-box calc-box" hidden>
+          <div class="calc-header">
+            <h3>⚡ Calcolatore Attivo Infusione Continua (Conversione Bidirezionale)</h3>
+            <span id="calcPatientSummary" class="calc-pt-summary"></span>
+          </div>
+
+          <div class="calc-controls">
+            <div class="c-field">
+              <label for="calcDilutionPreset">Diluizione standard</label>
+              <select id="calcDilutionPreset"></select>
+            </div>
+            <div class="c-field">
+              <label for="calcMg">Quantità farmaco (<span id="calcMassUnit">mg</span>)</label>
+              <input id="calcMg" type="number" min="0.01" step="0.1">
+            </div>
+            <div class="c-field">
+              <label for="calcMl">Volume totale (mL)</label>
+              <input id="calcMl" type="number" min="1" step="1">
+            </div>
+            <div class="c-field">
+              <label>Concentrazione</label>
+              <div id="calcConcDisplay" class="conc-display">—</div>
+            </div>
+          </div>
+
+          <div class="calc-bidirectional">
+            <div class="bidir-card">
+              <label for="calcDoseInput">Dose (<span id="calcDoseUnitLabel">mcg/kg/min</span>)</label>
+              <input id="calcDoseInput" type="number" min="0" step="0.01">
+              <small>Modifica la dose per ottenere i mL/h</small>
+            </div>
+            <div class="bidir-arrow">⇄</div>
+            <div class="bidir-card">
+              <label for="calcRateInput">Velocità pompa (mL/h)</label>
+              <input id="calcRateInput" type="number" min="0" step="0.1">
+              <small>Modifica i mL/h per ottenere la dose</small>
+            </div>
+          </div>
+
+          <div id="calcExtraMetrics" class="calc-extra"></div>
+
+          <h4 class="table-title">Tabella di conversione rapida (calcolata per il peso e la diluizione scelti)</h4>
+          <div class="table-scroll">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th id="thDoseUnit">Dose</th>
+                  <th>Velocità pompa (mL/h)</th>
+                  <th>Quantità oraria</th>
+                  <th>Dose / BSA (m²)</th>
+                </tr>
+              </thead>
+              <tbody id="calcTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="detail-two-col">
+          <section class="detail-box warn-box">
+            <h3>Controindicazioni</h3>
+            <ul id="modalContraind"></ul>
+          </section>
+          <section class="detail-box side-box">
+            <h3>Effetti collaterali principali</h3>
+            <ul id="modalSideEffects"></ul>
+          </section>
+        </div>
+
+        <section class="detail-box biblio-box">
+          <h3>📚 Bibliografia di riferimento (PubMed)</h3>
+          <div id="modalBiblio"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CALCOLATORE UNIVERSALE γ/kg/min ↔ mL/h -->
+  <div id="universalCalcModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-narrow" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h2>⚡ Calcolatore Universale γ/kg/min ↔ mL/h &amp; BSA</h2>
+          <p class="modal-class">Conversione immediata per qualsiasi farmaco e diluizione personalizzata</p>
+        </div>
+        <button id="btnCloseUniCalc" class="btn-close" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="calc-controls">
+          <div class="c-field">
+            <label for="uniUnit">Unità di dose</label>
+            <select id="uniUnit">
+              <option value="mcg/kg/min">γ/kg/min (mcg/kg/min)</option>
+              <option value="mcg/kg/h">mcg/kg/h</option>
+              <option value="mg/kg/h">mg/kg/h</option>
+              <option value="mcg/min">mcg/min (indipendente dal peso)</option>
+              <option value="mg/h">mg/h (indipendente dal peso)</option>
+            </select>
+          </div>
+          <div class="c-field">
+            <label for="uniMg">Farmaco in siringa/sacca (mg)</label>
+            <input id="uniMg" type="number" min="0.01" step="0.5" value="4">
+          </div>
+          <div class="c-field">
+            <label for="uniMl">Volume diluizione (mL)</label>
+            <input id="uniMl" type="number" min="1" step="1" value="50">
+          </div>
+          <div class="c-field">
+            <label>Concentrazione</label>
+            <div id="uniConc" class="conc-display">80 mcg/mL</div>
+          </div>
+        </div>
+
+        <div class="calc-bidirectional">
+          <div class="bidir-card">
+            <label for="uniDose">Dose (<span id="uniDoseLabel">mcg/kg/min</span>)</label>
+            <input id="uniDose" type="number" min="0" step="0.01" value="0.1">
+          </div>
+          <div class="bidir-arrow">⇄</div>
+          <div class="bidir-card">
+            <label for="uniRate">Velocità pompa (mL/h)</label>
+            <input id="uniRate" type="number" min="0" step="0.1">
+          </div>
+        </div>
+        <div id="uniSummary" class="calc-extra"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/pubmed_refs.js"></script>
+  <script src="data/drugs_part1.js"></script>
+  <script src="data/drugs_part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
