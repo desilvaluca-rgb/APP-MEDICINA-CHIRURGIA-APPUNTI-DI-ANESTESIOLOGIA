@@ -1,13 +1,13 @@
-const CACHE_NAME = "anestesia-prontuario-v5";
+const CACHE_NAME = "anestesia-prontuario-v6";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
-  "./app.js?v=5",
-  "./data/pubmed_refs.js?v=5",
-  "./data/drugs_part1.js?v=5",
-  "./data/drugs_part2.js?v=5",
-  "./manifest.json?v=5",
+  "./styles.css",
+  "./app.js",
+  "./data/pubmed_refs.js",
+  "./data/drugs_part1.js",
+  "./data/drugs_part2.js",
+  "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png"
@@ -31,10 +31,12 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
     fetch(event.request)
-      .then((resp) => {
-        const clone = resp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return resp;
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
       })
       .catch(() => caches.match(event.request))
   );
