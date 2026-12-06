@@ -452,6 +452,122 @@ window.DRUGS_PART1 = [
     infusion: { unit: "mcg/kg/h", min: 0.2, max: 1.4, defaultDose: 0.7, dilutions: [{ label: "200 mcg in 50 mL (4 mcg/mL)", mg: 0.2, ml: 50 }, { label: "400 mcg in 50 mL (8 mcg/mL)", mg: 0.4, ml: 50 }], steps: [0.2, 0.4, 0.7, 1.0, 1.4] }
   },
   {
+    id: "diazepam",
+    name: "Diazepam",
+    intlName: "Diazepam",
+    drugClass: "Benzodiazepina a lunga durata d'azione — Agonista GABA-A",
+    tags: ["Anestesia", "Emergenza"],
+    summary: "Benzodiazepina altamente lipofila con ingresso cerebrale rapidissimo (1–2 min EV) per interrompere crisi convulsive; metaboliti attivi a lunga emivita (rischio accumulo).",
+    indicationsMain: ["Stato epilettico convulsivo (1ª linea EV o rettale se manca accesso venoso)", "Sindrome da astinenza alcolica severa (delirium tremens)", "Agitazione acuta e spasmi muscolari severi (tetano)"],
+    indicationsSecondary: ["Intossicazione da cocaina/amfetamine con agitazione/ipertensione", "Sedazione pre-procedurale"],
+    dosing: [
+      { pathology: "Stato epilettico (adulto)", route: "EV / Rettale", dose: "EV: 5–10 mg (0,15 mg/kg) EV lenta (2 mg/min), ripetibile 1 volta dopo 5–10 min (max 20–30 mg); Rettale: 10–20 mg" },
+      { pathology: "Astinenza alcolica severa", route: "EV", dose: "5–10 mg EV ogni 10–20 min fino a sedazione leggera" }
+    ],
+    contraindications: ["Depressione respiratoria severa senza ventilazione", "Miastenia gravis", "Apnee notturne gravi", "Insufficienza epatica severa"],
+    sideEffects: ["Depressione respiratoria (antidoto: Flumazenil)", "Sedazione prolungata e accumulo (specie nell'anziano)", "Ipotensione", "Flebite (evitare via IM per assorbimento erratico)"],
+    infusion: null
+  },
+  {
+    id: "digossina",
+    name: "Digossina",
+    intlName: "Digoxin",
+    drugClass: "Glicoside cardioattivo (Inibitore Na+/K+-ATPasi) — Inotropo positivo / Cronotropo negativo",
+    tags: ["Arrh", "Ino++"],
+    summary: "Aumenta il tono vagale rallentando la conduzione nel nodo AV senza ridurre la pressione arteriosa; utile nel controllo della frequenza della FA in pazienti con scompenso cardiaco e ipotensione.",
+    indicationsMain: ["Controllo della frequenza ventricolare in FA/flutter atriale in pazienti con scompenso cardiaco a FE ridotta o ipotensione (dove β-bloccanti/verapamil sono controindicati)"],
+    indicationsSecondary: ["Scompenso cardiaco cronico refrattario sintomatico (OS)"],
+    dosing: [
+      { pathology: "Digitalizzazione rapida EV (FA in scompenso)", route: "EV lenta", dose: "0,25–0,5 mg EV lenta (in 10–15 min), seguiti da 0,25 mg ogni 6 ore fino a carico totale 0,75–1 mg (ridurre del 50% in IRC/anziano!)" }
+    ],
+    contraindications: ["Blocco AV 2°–3° grado senza pacemaker", "FA pre-eccitata (WPW — ASSOLUTAMENTE CONTROINDICATO!)", "Tachicardia/fibrillazione ventricolare", "Ipokaliemia o ipomagnesiemia non corrette (aumentano la tossicità!)", "Cardiomiopatia ipertrofica ostruttiva"],
+    sideEffects: ["Intossicazione digitalica (indice terapeutico stretto!): nausea, visione giallo-verde, bradicardia, blocco AV, tachicardia atriale con blocco, TV bidirezionale (Antidoto: frammenti Fab anti-digossina!)", "Accumulo in insufficienza renale"],
+    infusion: null
+  },
+  {
+    id: "diltiazem",
+    name: "Diltiazem",
+    intlName: "Diltiazem Hydrochloride",
+    drugClass: "Calcio-antagonista non diidropiridinico (Antiaritmico Classe IV)",
+    tags: ["Arrh", "BP--"],
+    summary: "Rallenta efficacemente la conduzione nel nodo AV con effetto inotropo negativo leggermente inferiore rispetto al verapamil; prima scelta nei pazienti con FA rapida e asma/BPCO.",
+    indicationsMain: ["Controllo rapido della frequenza ventricolare in fibrillazione atriale / flutter atriale (specie in pazienti con broncospasmo/BPCO)", "TPSV refrattaria ad adenosina"],
+    indicationsSecondary: ["Angina vasospastica di Prinzmetal"],
+    dosing: [
+      { pathology: "FA/Flutter ad alta risposta ventricolare", route: "EV / Infusione", dose: "Bolo 0,25 mg/kg EV (tipicamente 15–20 mg) in 2 min; se necessario 2° bolo 0,35 mg/kg dopo 15 min; mantenimento infusione 5–15 mg/h" }
+    ],
+    contraindications: ["Scompenso cardiaco con FE ridotta / shock cardiogeno", "FA pre-eccitata (WPW) o tachicardia a QRS largo di origine incerta", "Bradicardia / blocco AV 2°–3° grado", "PAS <90 mmHg", "Evitare co-somministrazione EV con β-bloccanti"],
+    sideEffects: ["Ipotensione", "Bradicardia e blocco AV", "Peggioramento scompenso cardiaco"],
+    infusion: { unit: "mg/h", min: 5, max: 15, defaultDose: 10, dilutions: [{ label: "100 mg in 100 mL (1 mg/mL)", mg: 100, ml: 100 }, { label: "50 mg in 50 mL (1 mg/mL)", mg: 50, ml: 50 }], steps: [5, 7.5, 10, 12.5, 15] }
+  },
+  {
+    id: "dobutamina",
+    name: "Dobutamina",
+    intlName: "Dobutamine",
+    drugClass: "Inotropo catecolaminergico sintetico — Prevalente agonista β1 con lieve effetto β2 vasodilatatore",
+    tags: ["Ino++", "Emergenza"],
+    summary: "Inotropo di prima scelta nello shock cardiogeno e nella bassa gittata cardiaca: aumenta contrattilità e gittata sistolica riducendo lievemente il postcarico; può causare ipotensione (spesso associata a noradrenalina).",
+    indicationsMain: ["Shock cardiogeno e scompenso cardiaco acuto a bassa gittata", "Disfunzione miocardica in shock settico con ipoperfusione persistente nonostante PAM adeguata"],
+    indicationsSecondary: ["Test eco-stress farmacologico (cardiologia)"],
+    dosing: [
+      { pathology: "Shock cardiogeno / Bassa gittata", route: "Infusione EV", dose: "Inizio 2–5 mcg/kg/min, titolando fino a 10–15 mcg/kg/min (max 20 mcg/kg/min) su gittata cardiaca, lattati e ScvO2" }
+    ],
+    contraindications: ["Cardiomiopatia ipertrofica ostruttiva / ostruzione severa all'efflusso VS", "Stenosi aortica critica", "Ipotensione severa non supportata da noradrenalina", "Feocromocitoma"],
+    sideEffects: ["Tachicardia sinusale, FA ad alta risposta e aritmie ventricolari", "Ipotensione (vasodilatazione β2 — associare noradrenalina se PAS <90 mmHg)", "Aumento consumo miocardico O2 / ischemia", "Tachifilassi dopo 48–72h"],
+    infusion: { unit: "mcg/kg/min", min: 2, max: 20, defaultDose: 5, dilutions: [{ label: "250 mg in 50 mL (5000 mcg/mL)", mg: 250, ml: 50 }, { label: "250 mg in 250 mL (1000 mcg/mL)", mg: 250, ml: 250 }], steps: [2.5, 5, 7.5, 10, 15, 20] }
+  },
+  {
+    id: "dopamina",
+    name: "Dopamina",
+    intlName: "Dopamine Hydrochloride",
+    drugClass: "Catecolamina endogena — Agonista dose-dipendente dopaminergico (D1), β1 e α1",
+    tags: ["BP++", "Ino++", "Emergenza"],
+    summary: "Effetto dose-dipendente: 2–5 mcg/kg/min (D1), 5–10 mcg/kg/min (inotropo/cronotropo β1), 10–20 mcg/kg/min (vasocostrittore α1). Oggi seconda scelta rispetto alla noradrenalina nello shock per maggiore aritmogenicità.",
+    indicationsMain: ["Bradicardia sintomatica refrattaria ad atropina (alternativa ad adrenalina o pacing)", "Shock ipotensivo in pazienti bradicardici selezionati (se noradrenalina non disponibile)"],
+    indicationsSecondary: ["Supporto emodinamico temporaneo in emergenza"],
+    dosing: [
+      { pathology: "Bradicardia sintomatica / Supporto inotropo-vasopressore", route: "Infusione EV (preferibilmente CVC)", dose: "5–20 mcg/kg/min titolando su FC e PAM (evitare 'dosi renali' 1–3 mcg/kg/min: nessuna protezione renale dimostrata)" }
+    ],
+    contraindications: ["Feocromocitoma", "Tachiaritmie non controllate / fibrillazione ventricolare", "Ipertiroidismo severo"],
+    sideEffects: ["Tachicardia e aritmie ventricolari/FA (più frequenti che con noradrenalina — studio SOAP II)", "Ischemia periferica e necrosi da stravaso", "Aumento consumo miocardico O2"],
+    infusion: { unit: "mcg/kg/min", min: 2, max: 20, defaultDose: 5, dilutions: [{ label: "200 mg in 50 mL (4000 mcg/mL)", mg: 200, ml: 50 }, { label: "400 mg in 250 mL (1600 mcg/mL)", mg: 400, ml: 250 }], steps: [2.5, 5, 7.5, 10, 15, 20] }
+  },
+  {
+    id: "enoxaparina",
+    name: "Enoxaparina Sodica",
+    intlName: "Enoxaparin Sodium",
+    drugClass: "Anticoagulante — Eparina a basso peso molecolare (EBPM / LMWH)",
+    tags: ["Coagulazione"],
+    summary: "EBPM più diffusa: potente inibizione del fattore Xa mediata da antitrombina III, emivita prevedibile e ridotta incidenza di HIT rispetto all'eparina non frazionata.",
+    indicationsMain: ["Profilassi TVP/EP in chirurgia e Terapia Intensiva", "Trattamento acuto di TVP, embolia polmonare e sindrome coronarica acuta (NSTEMI/STEMI)"],
+    indicationsSecondary: ["Bridging perioperatorio in pazienti ad alto rischio tromboembolico"],
+    dosing: [
+      { pathology: "Profilassi TVP (chirurgia / ICU)", route: "SC", dose: "4000 UI (40 mg) SC 1 volta/die (ridurre a 2000 UI se ClCr 15–30 mL/min)" },
+      { pathology: "Trattamento TVP / EP / SCA", route: "SC", dose: "100 UI/kg (1 mg/kg) SC ogni 12 ore (se ClCr 15–30 mL/min: 1 mg/kg 1 volta/die; se ClCr <15 preferire ENF)" }
+    ],
+    contraindications: ["Emorragia maggiore attiva", "Storia di HIT", "Anestesia spinale/epidurale entro 12h (profilattica) o 24h (terapeutica) dall'ultima dose", "Insufficienza renale terminale (ClCr <15 mL/min)"],
+    sideEffects: ["Emorragie maggiori e minori", "Ematoma epidurale/spinale (se intervalli neurassiali violati)", "HIT (rara)", "Iperkaliemia lieve"],
+    infusion: null
+  },
+  {
+    id: "eparina",
+    name: "Eparina Non Frazionata (ENF / Sodica)",
+    intlName: "Unfractionated Heparin (UFH)",
+    drugClass: "Anticoagulante parenterale — Potenziatore Antitrombina III (anti-IIa e anti-Xa)",
+    tags: ["Coagulazione", "Emergenza"],
+    summary: "Anticoagulante EV ad azione immediata, breve emivita (~60–90 min), eliminazione indipendente dal rene e completamente reversibile con Solfato di Protamina.",
+    indicationsMain: ["Embolia polmonare, TVP massiva, sindrome coronarica acuta e ischemia arteriosa acuta", "Anticoagulazione in circolazione extracorporea (CEC), ECMO, dialisi/CRRT e chirurgia vascolare", "Anticoagulazione in insufficienza renale severa (ClCr <15–30 mL/min)"],
+    indicationsSecondary: ["Profilassi TVP (5000 UI SC ogni 8–12h)"],
+    dosing: [
+      { pathology: "TVP / Embolia polmonare (schema peso-dipendente)", route: "EV / Infusione", dose: "Bolo 80 UI/kg EV, poi infusione 18 UI/kg/h titolando su aPTT (target 1,5–2,5× basale / 60–80 sec)" },
+      { pathology: "Sindrome coronarica acuta (SCA)", route: "EV / Infusione", dose: "Bolo 60 UI/kg EV (max 4000 UI), poi 12 UI/kg/h (max 1000 UI/h)" },
+      { pathology: "Cardiochirurgia (CEC)", route: "EV", dose: "300–400 UI/kg EV (target ACT >400–480 sec; antagonista: Protamina 1 mg ogni 100 UI)" }
+    ],
+    contraindications: ["Emorragia attiva maggiore", "Trombocitopenia indotta da eparina (HIT) attuale o pregressa", "Piastrine <50.000/mm³", "Chirurgia cerebrale/spinale/oculare recentissima"],
+    sideEffects: ["Emorragie (Antidoto specifico: Protamina Solfato!)", "Trombocitopenia indotta da eparina (HIT tipo II — monitorare piastrine!)", "Iperkaliemia (ipoaldosteronismo)", "Osteoporosi (uso prolungato)"],
+    infusion: { unit: "UI/h", min: 500, max: 2500, defaultDose: 1200, dilutions: [{ label: "25.000 UI in 50 mL (500 UI/mL)", mg: 25000, ml: 50 }, { label: "25.000 UI in 250 mL (100 UI/mL)", mg: 25000, ml: 250 }], steps: [600, 800, 1000, 1200, 1500, 1800, 2000] }
+  },
+  {
     id: "eptifibatide",
     name: "Eptifibatide",
     intlName: "Eptifibatide",

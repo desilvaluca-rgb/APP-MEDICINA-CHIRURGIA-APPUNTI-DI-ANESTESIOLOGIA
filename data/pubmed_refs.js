@@ -719,5 +719,68 @@ window.PUBMED_REFS = {
     "pubdate": "2021",
     "doi": "10.1093/europace/euab065",
     "url": "https://pubmed.ncbi.nlm.nih.gov/33895845/"
+  },
+  "diazepam": {
+    "pmid": "41904318",
+    "title": "Efficacy, safety, route of administration of midazolam and diazepam for pediatric status epilepticus: systematic review, meta-analysis, and trial sequential analysis",
+    "authors": "Kertam A, Hatem N, Al-Azzawi OM, Tu LH, Harb A, Hassanin MS, Abdeen I, Mostafa M, Allam S, Mostafa M, Nabil Y.",
+    "journal": "Pediatr Res",
+    "pubdate": "2026",
+    "doi": "10.1038/s41390-025-04722-6",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41904318/"
+  },
+  "digossina": {
+    "pmid": "42964409",
+    "title": "Digoxin Revisited: An Updated Review in the Light of Recent Trials",
+    "authors": "Saad M, Abdullah M, Yelamarthy A, John K, Mallick AH, Khan B, Tahir H, Krishnamani R.",
+    "journal": "Cardiol Res",
+    "pubdate": "2026",
+    "doi": "10.14740/cr2287",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42964409/"
+  },
+  "diltiazem": {
+    "pmid": "39764905",
+    "title": "Metoprolol vs diltiazem for atrial fibrillation with rapid ventricular rate: Systematic review and meta-analysis of adverse events",
+    "authors": "Hintze TD, Downing JV, Acquisto NM, Downton Mslis K, Yardi I, Moran M, Sharma A, Pourmand A, Tran QK.",
+    "journal": "Am J Emerg Med",
+    "pubdate": "2025",
+    "doi": "10.1016/j.ajem.2024.12.070",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39764905/"
+  },
+  "dobutamina": {
+    "pmid": "39835019",
+    "title": "Managing Arrhythmias in Cardiogenic Shock: Insights Into Milrinone and Dobutamine Therapy",
+    "authors": "Fletcher JA, Poornima Halaharvi S, Manuvel C, Brooks AL, Wannakuwatte RA, Lucano Gomez E, Ann Reid S, Karnan N, Reddy S, Maini S, Said BA, Nazir Z.",
+    "journal": "Cureus",
+    "pubdate": "2024",
+    "doi": "10.7759/cureus.76089",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39835019/"
+  },
+  "dopamina": {
+    "pmid": "40986061",
+    "title": "Dopamine modulation of aggression",
+    "authors": "Dai B, Lin D.",
+    "journal": "Psychopharmacology (Berl)",
+    "pubdate": "2026",
+    "doi": "10.1007/s00213-025-06893-w",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40986061/"
+  },
+  "enoxaparina": {
+    "pmid": "43084043",
+    "title": "Enoxaparin 40 mg versus 60 mg for venous thromboembolism prophylaxis in obese adults: a systematic review and meta-analysis of randomized controlled trials",
+    "authors": "Souza Reis LC, Anchía AJR, Lima LHNE, Valini SA, Meagher C, Lima RME, de Oliveira JC.",
+    "journal": "J Thromb Thrombolysis",
+    "pubdate": "2026",
+    "doi": "10.1007/s11239-026-03427-9",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43084043/"
+  },
+  "eparina": {
+    "pmid": "42007523",
+    "title": "Things We Do for No Reason™: Routine use of unfractionated heparin for initial anticoagulation in venous thromboembolism",
+    "authors": "Saklawi Y, Tfaily MA, Marthambadi B, Umpierrez A.",
+    "journal": "J Hosp Med",
+    "pubdate": "2026",
+    "doi": "10.1002/jhm.70331",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42007523/"
   }
 };

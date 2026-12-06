@@ -6,9 +6,9 @@
 (function () {
   "use strict";
 
-  // SHA-256 della password di accesso predefinita ("anestesia2026")
-  const DEFAULT_PASS_HASH = "077e6a2a61a28ab45b890a730578a983212b9ada194b682f3f79fa08ca1d184b";
-  const AUTH_SESSION_KEY = "anestesia_rx_unlocked_v1";
+  // SHA-256 della password di accesso personalizzata
+  const DEFAULT_PASS_HASH = "9776cd463c46a8045582f631df4f1003d8b973f41ad4576589454c7ff1a7b885";
+  const AUTH_SESSION_KEY = "anestesia_rx_unlocked_v2";
   const THEME_KEY = "anestesia_rx_theme_v1";
 
   const ALL_DRUGS = []
