@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b1324">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <!-- SCHERMATA DI ACCESSO CON PASSWORD (SHA-256) -->
@@ -32,6 +32,9 @@
         <p id="authError" class="auth-error" hidden>Password non corretta. Riprova.</p>
       </form>
       <p class="auth-footnote">Uso personale clinico-didattico • Verificare sempre RCP e linee guida vigenti.</p>
+      <div style="margin-top:14px;">
+        <button id="btnToggleThemeAuth" class="btn-ghost" type="button">☀ Schermo Chiaro</button>
+      </div>
     </div>
   </div>
 
@@ -47,7 +50,7 @@
       </div>
       <div class="topbar-actions">
         <button id="btnOpenUniversalCalc" class="btn-accent" type="button">⚡ Calcolatore Universale γ/kg/min</button>
-        <button id="btnToggleTheme" class="btn-ghost" type="button" title="Cambia tema chiaro/scuro">☀ / ☾</button>
+        <button id="btnToggleTheme" class="btn-ghost" type="button" title="Passa tra schermo chiaro e schermo scuro">☀ Schermo Chiaro</button>
         <button id="btnLockApp" class="btn-ghost" type="button" title="Blocca con password">🔒 Blocca</button>
       </div>
     </header>
@@ -292,9 +295,9 @@
     </div>
   </div>
 
-  <script src="data/pubmed_refs.js?v=3"></script>
-  <script src="data/drugs_part1.js?v=3"></script>
-  <script src="data/drugs_part2.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data/pubmed_refs.js?v=4"></script>
+  <script src="data/drugs_part1.js?v=4"></script>
+  <script src="data/drugs_part2.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

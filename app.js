@@ -216,17 +216,32 @@
     });
   }
 
-  // Tema chiaro/scuro
-  if (localStorage.getItem(THEME_KEY) === "light") {
-    document.body.classList.add("light-theme");
+  // Tema chiaro/scuro (sincronizzato tra header e schermata login)
+  const btnToggleTheme = document.getElementById("btnToggleTheme");
+  const btnToggleThemeAuth = document.getElementById("btnToggleThemeAuth");
+
+  function syncThemeUI() {
+    const isLight = document.body.classList.contains("light-theme");
+    const label = isLight ? "☾ Schermo Scuro" : "☀ Schermo Chiaro";
+    if (btnToggleTheme) btnToggleTheme.textContent = label;
+    if (btnToggleThemeAuth) btnToggleThemeAuth.textContent = label;
   }
-  document.getElementById("btnToggleTheme").addEventListener("click", () => {
+
+  function toggleTheme() {
     document.body.classList.toggle("light-theme");
     localStorage.setItem(
       THEME_KEY,
       document.body.classList.contains("light-theme") ? "light" : "dark"
     );
-  });
+    syncThemeUI();
+  }
+
+  if (localStorage.getItem(THEME_KEY) === "light") {
+    document.body.classList.add("light-theme");
+  }
+  syncThemeUI();
+  if (btnToggleTheme) btnToggleTheme.addEventListener("click", toggleTheme);
+  if (btnToggleThemeAuth) btnToggleThemeAuth.addEventListener("click", toggleTheme);
 
   // ============================================================================
   // 2. ANTROPOMETRIA (PESO, ALTEZZA, BSA MOSTELLER & DUBOIS, BMI, IBW, AdjBW)

@@ -23,10 +23,23 @@ body.light-theme {
   --border: #cbd5e1;
   --text: #0f172a;
   --muted: #475569;
-  --accent: #0284c7;
-  --accent-strong: #0369a1;
+  --accent: #0369a1;
+  --accent-strong: #0284c7;
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
+body.light-theme .auth-gate { background: radial-gradient(circle at top, #e0f2fe 0%, #f1f5f9 70%); }
+body.light-theme .inf-badge { background: #fef3c7; color: #92400e; }
+body.light-theme .chip-inf { border-color: #d97706; color: #b45309; }
+body.light-theme .tag-BP-- { background: #e0f2fe; color: #0369a1; }
+body.light-theme .tag-BP\+\+ { background: #fee2e2; color: #b91c1c; }
+body.light-theme .tag-Ino\+\+ { background: #ede9fe; color: #6d28d9; }
+body.light-theme .tag-Arrh { background: #fef3c7; color: #b45309; }
+body.light-theme .tag-Anestesia { background: #dcfce7; color: #15803d; }
+body.light-theme .tag-Analgesia { background: #fce7f3; color: #be185d; }
+body.light-theme .route-badge { background: #dcfce7; color: #15803d; }
+body.light-theme .warn-box h3 { color: #b91c1c; }
+body.light-theme .side-box h3 { color: #b45309; }
+body.light-theme .auth-error { color: #b91c1c; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
